@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate EV driving range from your charge window and real-world efficiency. No account or vehicle connection required.">
+<title>Range Reality — EV range calculator</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="range.js"></script>
+<script defer src="app.js"></script>
+<script defer src="drive.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#126148"/><path fill="#cefa99" d="M23 4 9 23h10l-3 13 15-20H21z"/></svg>Range Reality</h1>
+  <div class="units" role="group" aria-label="Distance unit"><button id="mi" aria-pressed="true">mi</button><button id="km" aria-pressed="false">km</button></div>
+  <button id="share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1-3 3a4 4 0 0 0 6 6l3-3m2-2 3-3a4 4 0 0 0-6-6l-3 3"/></svg><span>Share</span></button>
+</header>
+<main>
+<section class="result" aria-labelledby="estimate">
+  <div class="scene" aria-hidden="true">
+    <img src="road.png" alt="">
+    <canvas width="1774" height="887"></canvas>
+  </div>
+  <button id="motion" aria-label="Pause drive"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div class="reading">
+    <h2 id="estimate">Estimated range</h2>
+    <div class="distance" aria-live="polite"><strong id="miles">189</strong> <span class="unit">mi</span></div>
+    <p><b id="ratio">63%</b> of your advertised range</p>
+  </div>
+  <div class="gauge">
+    <div class="battery" aria-hidden="true"><div class="cells"><div id="charged"></div><div id="reserve"></div></div></div>
+    <div class="legend"><span>Reserve <b id="left"></b></span><span>Usable <b id="usable"></b></span><span>Uncharged <b id="empty"></b></span></div>
+  </div>
+</section>
+<section class="settings" aria-labelledby="settings">
+  <div class="row"><h2 id="settings">Trip settings</h2><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+  <div class="row rated"><label for="rated">Advertised range</label><div class="field"><input type="number" id="rated" value="300" min="1" max="9999" required inputmode="numeric"><span class="unit">mi</span></div></div>
+  <div id="sliders"></div>
+</section>
+<section class="math">
+  <h2>How it’s calculated</h2>
+  <div id="formula"></div>
+  <p>Advertised range × (start charge − end charge) × efficiency. Your actual range can vary with speed, terrain and temperature.</p>
+</section>
+</main>
+<dialog aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share this estimate</h2>
+  <p>Anyone with this link can open your trip settings.</p>
+  <input id="url" readonly aria-label="Estimate link">
+  <div class="row"><button id="close">Close</button><button id="copy">Copy link</button></div>
+</dialog>
+</body></html>

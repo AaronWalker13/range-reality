@@ -1,0 +1,112 @@
+* { box-sizing:border-box }
+:root { --ink:#123c30; --green:#147651; --line:#dce4de; --muted:#52685e; color:var(--ink); background:#f8f9f5; font:16px/1.45 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums }
+body,h1,h2,p { margin:0 }
+header,main { width:min(1100px,92%); margin:auto }
+header,.row,h1,button,label,.legend,.field,.units { display:flex; align-items:center }
+header { padding:28px 0; gap:18px }
+h1 { margin-right:auto; font-size:24px; letter-spacing:-.04em; gap:11px }
+h1 svg { width:38px }
+h2 { font-size:24px; letter-spacing:-.03em; font-weight:650 }
+svg:not(h1 svg) { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+button,input { font:inherit; color:inherit }
+button { cursor:pointer; background:none; border:0; padding:8px 12px; border-radius:9px; gap:7px; justify-content:center; font-weight:600; font-size:14px }
+button:hover { background:#e2eee6 }
+button:disabled { opacity:.5; cursor:not-allowed }
+:focus-visible { outline:3px solid #b75e13; outline-offset:3px }
+.units { background:#e7ece6; padding:3px; border-radius:12px }
+.units button { min-width:46px; padding:5px 10px }
+[aria-pressed=true] { background:white; box-shadow:0 2px 5px #14362920 }
+#share,#copy { background:var(--ink); color:white; padding:10px 17px }
+#share:hover,#copy:hover { background:var(--green) }
+main { display:grid; grid-template-columns:1.15fr 1fr; gap:24px; padding:12px 0 36px }
+section,dialog { border-radius:20px; overflow:hidden }
+.result { position:relative; display:flex; flex-direction:column; background:#dceddf; isolation:isolate }
+.scene { width:100%; position:absolute; bottom:102px; z-index:-1; mask-image:linear-gradient(transparent,#000 18%) }
+.scene img { width:100%; display:block }
+.scene canvas { position:absolute; inset:0; width:100%; height:100% }
+#motion { position:absolute; top:20px; right:20px; padding:10px; border-radius:50%; background:#ffffff90 }
+#motion:hover { background:white }
+#motion svg { stroke-width:3 }
+.reading { padding:36px 40px 0; margin-bottom:auto }
+.reading h2 { font-size:20px; font-weight:550 }
+.distance { font-size:clamp(64px,8.4vw,100px); font-weight:600; letter-spacing:-.04em; line-height:1.14 }
+.distance strong { font-weight:650 }
+.distance span { font-size:.42em; letter-spacing:-.03em; margin-left:-.35em }
+.reading p { margin-top:6px; font-size:17px }
+.gauge { background:#103c30; color:white; padding:22px 7% 24px }
+.battery { border:2px solid #d4e6d9; padding:4px; border-radius:8px; position:relative; margin-right:7px }
+.battery:after { content:""; background:#d4e6d9; width:5px; height:16px; position:absolute; right:-9px; top:calc(50% - 8px); border-radius:0 3px 3px 0 }
+.cells { position:relative; height:26px; background:#426457; border-radius:3px; overflow:hidden; mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%) }
+.cells div { position:absolute; inset:0; width:0; background:#b2ec8b; transition:width .26s cubic-bezier(.2,.8,.2,1) }
+#reserve { background:#ffb052 }
+.legend,.row { justify-content:space-between }
+.legend { font-size:13px; margin-top:13px; gap:6px }
+.legend span:before { content:""; display:inline-block; width:9px; height:9px; background:#ffb052; border-radius:50%; margin-right:6px }
+.legend span:nth-child(2):before { background:#b2ec8b }
+.legend span:last-child:before { background:#809f92 }
+.settings,.math,dialog { background:white; border:1px solid var(--line); padding:30px 36px; color:var(--ink) }
+#reset { color:var(--green); margin-right:-10px }
+.rated { padding:22px 0; border-bottom:1px solid var(--line) }
+label { font-weight:600; gap:9px }
+label svg { color:var(--green) }
+.field { border:1px solid #b8cac0; border-radius:9px; padding:8px 12px; gap:7px; color:var(--muted) }
+.field:focus-within { outline:2px solid var(--green) }
+.field:has(:invalid) { outline:2px solid #a9381d }
+#rated { border:none; outline:none; font-weight:650; font-size:18px; text-align:right; width:64px; color:var(--ink); appearance:textfield }
+#rated::-webkit-inner-spin-button { appearance:none }
+.slider { margin-top:21px }
+output { color:var(--green); font-size:21px; font-weight:650 }
+input[type=range] { margin:0; display:block; width:100%; height:34px; appearance:none; cursor:pointer; background:linear-gradient(to right,var(--green) var(--fill),#dfe8e1 var(--fill)) center/100% 7px no-repeat; border-radius:4px }
+input::-webkit-slider-thumb { appearance:none; width:22px; height:22px; border-radius:50%; border:5px solid var(--green); background:white; box-shadow:0 2px 5px #0a442932 }
+input::-moz-range-thumb { width:12px; height:12px; border-radius:50%; border:5px solid var(--green); background:white }
+.limits,#hint,.math p,dialog p { font-size:14px; color:var(--muted) }
+.limits { font-size:12px }
+#hint { margin-top:13px }
+.math { grid-column:1/-1; padding:23px 32px }
+.math h2 { font-size:19px }
+#formula { font-size:21px; font-weight:600; margin:8px 0 }
+dialog { width:min(420px,92%) }
+dialog::backdrop { background:#082d2480 }
+dialog p { margin:12px 0 }
+#url { width:100%; padding:10px; border:1px solid var(--line); margin-bottom:20px }
+@media(max-width:960px) {
+  .settings,.reading { padding:24px }
+  .legend { font-size:12px }
+  .gauge { padding-inline:5% }
+  main { gap:16px }
+}
+@media(max-width:800px) {
+  header,main { width:min(94%,570px) }
+  header { padding:17px 0; gap:8px }
+  h1 { font-size:19px; gap:6px }
+  h1 svg { width:30px }
+  #share span { display:none }
+  #share { padding:9px }
+  .units button { min-width:36px; padding:5px }
+  main { grid-template-columns:1fr; padding-top:0 }
+  .reading { padding:22px 24px 40% }
+  .reading h2 { font-size:17px }
+  .reading p { font-size:15px }
+  .gauge { padding:17px 5% }
+  .scene { bottom:84px }
+  .legend { font-size:clamp(11px,3vw,13px) }
+  .legend span:before { width:7px; height:7px; margin-right:4px }
+  .settings,.math { padding:20px }
+  .settings h2 { font-size:21px }
+  .rated { padding:15px 0 }
+  .slider { margin-top:16px }
+  #formula { font-size:17px }
+}
+.distance.long { font-size:clamp(44px,6vw,76px) }
+@media(max-width:360px) {
+  h1 { font-size:17px }
+  header { gap:5px }
+  .settings,.math { padding:16px }
+  .field { padding-inline:7px }
+  .distance { font-size:55px }
+  .legend span { display:grid; grid-template-columns:auto 1fr; align-items:center }
+  .legend b { grid-column:2 }
+  .scene { bottom:101px }
+  #motion { top:12px; right:12px }
+}
+@media(prefers-reduced-motion:reduce) { .cells div { transition:none } }
